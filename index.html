@@ -92,7 +92,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
 .fx-link{background:none;border:0;color:var(--muted);font-size:12.5px;text-decoration:underline;padding:4px}
 .fx-reset-confirm{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;flex-wrap:wrap}
 
-.fx-fab-wrap{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(18px + env(safe-area-inset-bottom));display:none;justify-content:center;
+.fx-fab-wrap{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));z-index:9;padding:12px 20px 10px;display:none;justify-content:center;
   background:linear-gradient(to top,var(--bg) 60%,rgba(237,241,238,0))}
 .fx-fab{background:var(--saffron);color:#2A1E00;border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:700;
   display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(18,51,45,.25);width:100%;max-width:400px;justify-content:center}
@@ -131,6 +131,66 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
 .fx-error{background:#F8DDD6;color:#7A2616;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
 .fx-btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 
+
+.fx-tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:none;background:#FBFCFB;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.fx-tabs button{flex:1;height:56px;background:transparent;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--muted)}
+.fx-tabs button.on{color:var(--ink);font-weight:700}
+
+.fx-search{margin-bottom:10px}
+.fx-search-sum{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;padding:4px 0 8px}
+
+.fx-hero-r{padding-bottom:16px}
+.fx-hero-r .fx-month{margin-bottom:6px}
+.fx-ranges{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.fx-range{border:1px solid rgba(255,255,255,.28);background:transparent;color:#F3EFE4;border-radius:999px;padding:6px 14px;font-size:14px}
+.fx-range.on{background:var(--saffron);border-color:var(--saffron);color:#2A1E00;font-weight:700}
+
+.fx-sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.fx-cell{padding:10px 0;border-bottom:1px solid var(--line)}
+.fx-cell-l{font-size:12.5px;color:var(--muted)}
+.fx-cell-v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.fx-cell-v small,.fx-money small{font-size:11px;font-weight:400;color:var(--muted);margin-right:4px}
+.fx-delta{font-size:12px;margin-top:2px}
+
+.fx-donut{position:relative;width:190px;height:190px;margin:4px auto 12px}
+.fx-donut-svg{width:100%;height:100%}
+.fx-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.fx-donut-center b{font-size:16px;font-variant-numeric:tabular-nums}
+.fx-leg{list-style:none;margin:0;padding:0}
+.fx-leg li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.fx-leg .fx-dot{margin:0;flex:none}
+.fx-leg-name{flex:1;min-width:0}
+.fx-delta-s{font-size:11.5px;margin-right:6px;white-space:nowrap}
+.fx-leg-pct{min-width:34px;text-align:center;color:var(--muted);font-size:13px}
+.fx-dot-sf{background:var(--saffron)}
+
+.fx-trend-plot{position:relative;height:150px}
+.fx-trend-svg{position:absolute;inset:0;width:100%;height:100%}
+.fx-tdot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--saffron);transform:translate(-50%,-50%);pointer-events:none}
+.fx-tdot.on{width:12px;height:12px;box-shadow:0 0 0 3px rgba(18,51,45,.25)}
+.fx-tcols{position:absolute;inset:0;display:flex}
+.fx-tcol{flex:1;border:0;background:transparent;border-radius:8px;padding:0}
+.fx-tcol.on{background:rgba(18,51,45,.07)}
+.fx-tlabels{display:flex;margin-top:4px}
+.fx-tlabels span{flex:1;text-align:center;font-size:10.5px;color:var(--muted)}
+.fx-tlabels span.on{color:var(--ink);font-weight:700}
+.fx-tdetail{margin-top:8px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+
+.fx-top{list-style:none;margin:0;padding:0}
+.fx-facts{display:grid;gap:6px;margin-top:12px;font-size:14px}
+.fx-facts>div{display:flex;justify-content:space-between;gap:10px}
+.fx-wk{display:flex;gap:6px;height:96px;margin-top:10px}
+.fx-wk-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.fx-wk-bw{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.fx-wk-bar{width:70%;background:#C8D3CD;border-radius:4px 4px 0 0;min-height:2px}
+.fx-wk-col.max{color:var(--out);font-weight:700}
+.fx-wk-col.max .fx-wk-bar{background:var(--out)}
+
+.fx-fc{display:grid;gap:8px;font-size:14px}
+.fx-fc>div{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.fx-fc p{margin:0}
+.fx-fc-note{font-size:13px;color:var(--muted)}
+
 @media (prefers-reduced-motion:no-preference){
   .fx-sheet{animation:fxUp .2s ease-out}
   @keyframes fxUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
@@ -145,6 +205,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
     ثبت تراکنش
   </button>
 </div>
+<nav class="fx-tabs" id="tabs">
+  <button id="tab-home" class="on" data-act="tab" data-v="home">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+    خانه
+  </button>
+  <button id="tab-reports" data-act="tab" data-v="reports">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+    گزارشات
+  </button>
+</nav>
 <div id="sheet"></div>
 <noscript><p style="padding:24px">برای استفاده از این برنامه جاوااسکریپت باید فعال باشد.</p></noscript>
 
@@ -238,6 +308,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
   var tj = jparts(now);
   var view = { y: tj.year, m: tj.month };
   var ui = {
+    tab: "home", range: "month", q: "", trendSel: null,
     sheet: false, confirmId: null, confirmReset: false, confirmLogout: false,
     editBudget: false, budgetInput: "", addingCat: false, newCat: "",
     form: { type: "expense", amount: "", cat: EXP[0], note: "", date: isoOf(now) }
@@ -357,6 +428,253 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
     return { arr: arr, max: max };
   }
 
+  /* ---------- ابزار گزارشات ---------- */
+  var WK_ORDER = [6, 0, 1, 2, 3, 4, 5];
+  var WK_SHORT = { 6: "ش", 0: "ی", 1: "د", 2: "س", 3: "چ", 4: "پ", 5: "ج" };
+  var MON3 = ["فرو","ارد","خرد","تیر","مرد","شهر","مهر","آبا","آذر","دی","بهم","اسف"];
+  var COLORS = ["#B3432E","#E3A72F","#1F7A5C","#3D6FA3","#8A5A9E","#C97B4A"];
+  var OTHER_COLOR = "#9AA8A2";
+  var RANGES = [["month","این ماه"],["3m","۳ ماه"],["6m","۶ ماه"],["year","امسال"],["all","همه"]];
+
+  function jidxDate(d) { var j = jparts(d); return j.year * 12 + j.month - 1; }
+  function jidx(t) { return jidxDate(fromIso(t.date)); }
+  function norm(s) { return toEn(String(s)).toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").trim(); }
+  function jShort(iso) { var j = jparts(fromIso(iso)); return toFa(j.day) + " " + MONTHS[j.month - 1]; }
+  function cmpDesc(a, b) { return a.date === b.date ? b.id - a.id : (a.date < b.date ? 1 : -1); }
+  function money(n) { return '<span dir="ltr">' + (n < 0 ? "−" : "") + fmt(Math.abs(n)) + "</span><small>تومان</small>"; }
+
+  function rangeInfo() {
+    var cj = jparts(new Date()), ci = cj.year * 12 + cj.month - 1, s, e = ci, ps = null, pe = null;
+    switch (ui.range) {
+      case "month": s = ci; ps = ci - 1; pe = ci - 1; break;
+      case "3m": s = ci - 2; ps = ci - 5; pe = ci - 3; break;
+      case "6m": s = ci - 5; ps = ci - 11; pe = ci - 6; break;
+      case "year": s = cj.year * 12; ps = s - 12; pe = ci - 12; break;
+      default: s = -Infinity; e = Infinity;
+    }
+    return { s: s, e: e, ps: ps, pe: pe };
+  }
+  function inRange(arr, s, e) { return arr.filter(function (t) { var i = jidx(t); return i >= s && i <= e; }); }
+  function rangeDays(info, txs) {
+    if (ui.range === "all") {
+      if (!txs.length) return 1;
+      var min = txs.reduce(function (a, t) { return t.date < a ? t.date : a; }, txs[0].date);
+      return Math.max(1, Math.round((fromIso(isoOf(new Date())) - fromIso(min)) / 86400000) + 1);
+    }
+    var n = 0, d = new Date();
+    while (jidxDate(d) >= info.s && n < 800) { n++; d.setDate(d.getDate() - 1); }
+    return Math.max(1, n);
+  }
+  function sumByCat(arr) {
+    var m = {};
+    arr.forEach(function (t) { if (t.type === "expense") m[t.cat] = (m[t.cat] || 0) + t.amount; });
+    return m;
+  }
+  function deltaHtml(now, before, upBad) {
+    if (before === null || !before) return "";
+    var pct = ((now - before) / before) * 100, a = Math.abs(pct);
+    if (a < 1) return '<div class="fx-delta fx-muted">تقریباً برابر دوره‌ی قبل</div>';
+    var up = pct > 0, bad = up === upBad;
+    return '<div class="fx-delta ' + (bad ? "fx-out" : "fx-in") + '">' + (up ? "▲ " : "▼ ") + toFa(Math.round(a)) + "٪ " + (up ? "بیشتر" : "کمتر") + " از دوره‌ی قبل</div>";
+  }
+  function cellHtml(label, value, extra, cls) {
+    return '<div class="fx-cell"><div class="fx-cell-l">' + label + '</div><div class="fx-cell-v ' + (cls || "") + '">' + value + "</div>" + (extra || "") + "</div>";
+  }
+  function donutSvg(entries, total) {
+    var svg = '<svg viewBox="0 0 42 42" class="fx-donut-svg" aria-hidden="true"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#E2E8E4" stroke-width="5"/>', acc = 0;
+    entries.forEach(function (en) {
+      var p = (en.sum / total) * 100;
+      svg += '<circle cx="21" cy="21" r="15.9155" fill="none" stroke="' + en.color + '" stroke-width="5" stroke-dasharray="' + p + " " + (100 - p) + '" stroke-dashoffset="' + (25 - acc) + '"/>';
+      acc += p;
+    });
+    return svg + "</svg>";
+  }
+
+  function trendData() {
+    var cj = jparts(new Date()), ci = cj.year * 12 + cj.month - 1, sums = {};
+    data.tx.forEach(function (t) {
+      var i = jidx(t);
+      if (!sums[i]) sums[i] = { i: 0, e: 0 };
+      if (t.type === "income") sums[i].i += t.amount; else sums[i].e += t.amount;
+    });
+    var arr = [];
+    for (var n = 11; n >= 0; n--) {
+      var idx = ci - n, s = sums[idx] || { i: 0, e: 0 };
+      arr.push({ y: Math.floor(idx / 12), m: (idx % 12) + 1, i: s.i, e: s.e, b: s.i - s.e });
+    }
+    return arr;
+  }
+  function trendHtml() {
+    var arr = trendData(), max = 1, min = 0;
+    arr.forEach(function (a) { max = Math.max(max, a.i, a.e, a.b); min = Math.min(min, a.b); });
+    var Y = function (v) { return 94 - ((v - min) / (max - min)) * 88; };
+    var y0 = Y(0), sel = ui.trendSel === null ? 11 : ui.trendSel;
+    var svg = '<svg class="fx-trend-svg" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true">' +
+      '<line x1="0" x2="120" y1="' + y0 + '" y2="' + y0 + '" stroke="#C3CFC9" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+    var pts = [], dots = "", cols = "", labels = "";
+    arr.forEach(function (a, k) {
+      var x = (11 - k) * 10;
+      if (a.i > 0) svg += '<rect x="' + (x + 1.3) + '" y="' + Y(a.i) + '" width="3.4" height="' + (y0 - Y(a.i)) + '" fill="#1F7A5C"/>';
+      if (a.e > 0) svg += '<rect x="' + (x + 5.3) + '" y="' + Y(a.e) + '" width="3.4" height="' + (y0 - Y(a.e)) + '" fill="#B3432E"/>';
+      pts.push((x + 5) + "," + Y(a.b));
+      dots += '<span class="fx-tdot' + (k === sel ? " on" : "") + '" style="left:' + ((x + 5) / 120) * 100 + "%;top:" + Y(a.b) + '%"></span>';
+      cols += '<button class="fx-tcol' + (k === sel ? " on" : "") + '" data-act="trendsel" data-i="' + k + '" aria-label="' + MONTHS[a.m - 1] + " " + toFa(a.y) + '"></button>';
+      labels += '<span class="' + (k === sel ? "on" : "") + '">' + MON3[a.m - 1] + "</span>";
+    });
+    svg += '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#E3A72F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+    var s = arr[sel];
+    return '<section class="fx-section"><h2 class="fx-h2">روند ۱۲ ماه اخیر</h2>' +
+      '<div class="fx-trend-plot">' + svg + dots + '<div class="fx-tcols">' + cols + "</div></div>" +
+      '<div class="fx-tlabels">' + labels + "</div>" +
+      '<div class="fx-tdetail"><b>' + MONTHS[s.m - 1] + " " + toFa(s.y) + "</b>" +
+      '<span class="fx-in">درآمد ' + fmt(s.i) + '</span><span class="fx-out">هزینه ' + fmt(s.e) + "</span>" +
+      '<span class="' + (s.b < 0 ? "fx-out" : "") + '">مانده <span dir="ltr">' + (s.b < 0 ? "−" : "") + fmt(Math.abs(s.b)) + "</span></span></div>" +
+      '<div class="fx-legend"><span><i class="fx-dot fx-dot-in"></i>درآمد</span><span><i class="fx-dot fx-dot-out"></i>هزینه</span><span><i class="fx-dot fx-dot-sf"></i>مانده ماهانه</span><span class="fx-muted">روی هر ماه بزن</span></div></section>';
+  }
+
+  function forecastHtml() {
+    var cj = jparts(new Date()), ci = cj.year * 12 + cj.month - 1, spent = 0;
+    data.tx.forEach(function (t) { if (t.type === "expense" && jidx(t) === ci) spent += t.amount; });
+    var d = new Date(), left = 0;
+    while (left < 40) { d.setDate(d.getDate() + 1); if (jidxDate(d) !== ci) break; left++; }
+    var elapsed = cj.day, total = elapsed + left;
+    var h = '<section class="fx-section"><h2 class="fx-h2">پیش‌بینی آخر ماه</h2>';
+    if (!spent) return h + '<p class="fx-empty">این ماه هنوز هزینه‌ای ثبت نشده تا پیش‌بینی بسازم.</p></section>';
+    var proj = (spent / elapsed) * total;
+    h += '<div class="fx-fc"><div><span>خرج تا امروز</span><b class="fx-money">' + money(spent) + "</b></div>" +
+      '<div><span>پیش‌بینی پایان ماه</span><b class="fx-money">' + money(proj) + "</b></div>" +
+      "<div><span>روز باقی‌مانده</span><b>" + toFa(left) + "</b></div>";
+    if (data.budget > 0) {
+      if (spent >= data.budget) h += '<p class="fx-fc-note fx-out">از سقف هزینه این ماه رد شده‌ای.</p>';
+      else {
+        if (proj > data.budget) h += '<p class="fx-fc-note fx-out">با این روند حدود ' + fmt(proj - data.budget) + " تومان از سقف بیشتر می‌شود.</p>";
+        else h += '<p class="fx-fc-note fx-in">با این روند حدود ' + fmt(data.budget - proj) + " تومان زیر سقف می‌مانی.</p>";
+        if (left > 0) h += '<p class="fx-fc-note">برای ماندن زیر سقف، روزی حداکثر ' + fmt((data.budget - spent) / left) + " تومان خرج کن.</p>";
+      }
+    } else h += '<p class="fx-fc-note">با تعیین سقف هزینه (در تب خانه) می‌توانم بگویم از بودجه رد می‌شوی یا نه.</p>';
+    if (elapsed < 4) h += '<p class="fx-fc-note">اوایل ماه است و دقت پیش‌بینی پایین است.</p>';
+    return h + "</div></section>";
+  }
+
+  function reportsHtml() {
+    var info = rangeInfo();
+    var cur = inRange(data.tx, info.s, info.e);
+    var prev = info.ps === null ? null : inRange(data.tx, info.ps, info.pe);
+    var income = sum(cur, "income"), expense = sum(cur, "expense"), balance = income - expense;
+    var pInc = prev ? sum(prev, "income") : null, pExp = prev ? sum(prev, "expense") : null;
+    var days = rangeDays(info, cur);
+    var rate = income > 0 ? ((income - expense) / income) * 100 : null;
+    var h = '<header class="fx-hero fx-hero-r"><div class="fx-month">گزارشات</div>' +
+      '<button class="fx-status" id="status" data-act="retry"></button><div class="fx-ranges">';
+    RANGES.forEach(function (r) {
+      h += '<button class="fx-range' + (ui.range === r[0] ? " on" : "") + '" data-act="range" data-v="' + r[0] + '">' + r[1] + "</button>";
+    });
+    h += '</div></header><main class="fx-main">';
+
+    if (!cur.length) {
+      h += '<p class="fx-empty">در این بازه تراکنشی ثبت نشده.</p>';
+    } else {
+      h += '<section class="fx-section"><h2 class="fx-h2">خلاصه</h2><div class="fx-sumgrid">' +
+        cellHtml("درآمد", money(income), deltaHtml(income, pInc, false), "fx-in") +
+        cellHtml("هزینه", money(expense), deltaHtml(expense, pExp, true), "fx-out") +
+        cellHtml("مانده", money(balance), "", balance < 0 ? "fx-out" : "") +
+        cellHtml("درصد پس‌انداز", rate === null ? "—" : '<span dir="ltr">' + (rate < 0 ? "−" : "") + toFa(Math.round(Math.abs(rate))) + "٪</span>",
+          rate === null ? '<div class="fx-delta fx-muted">درآمدی ثبت نشده</div>' : "", rate !== null && rate < 0 ? "fx-out" : "") +
+        cellHtml("میانگین خرج روزانه", money(expense / days), '<div class="fx-delta fx-muted">در ' + toFa(days) + " روز</div>") +
+        cellHtml("تعداد تراکنش", toFa(cur.length), "") +
+        "</div></section>";
+
+      if (expense > 0) {
+        var catMap = sumByCat(cur), prevMap = prev ? sumByCat(prev) : null;
+        var list = Object.keys(catMap).map(function (k) { return { name: k, sum: catMap[k] }; }).sort(function (a, b) { return b.sum - a.sum; });
+        var entries = list.slice(0, 6), rest = list.slice(6);
+        entries.forEach(function (en, i) { en.color = COLORS[i]; });
+        if (rest.length) {
+          entries.push({ name: "بقیه (" + toFa(rest.length) + " دسته)", sum: rest.reduce(function (a, r) { return a + r.sum; }, 0), color: OTHER_COLOR, noDelta: true });
+        }
+        h += '<section class="fx-section"><h2 class="fx-h2">سهم هر دسته از هزینه‌ها</h2>' +
+          '<div class="fx-donut">' + donutSvg(entries, expense) + '<div class="fx-donut-center"><span class="fx-muted">هزینه</span><b>' + fmt(expense) + "</b></div></div>" +
+          '<ul class="fx-leg">';
+        entries.forEach(function (en) {
+          var pct = (en.sum / expense) * 100, dl = "";
+          if (prevMap && !en.noDelta) {
+            var p0 = prevMap[en.name];
+            if (!p0) dl = '<span class="fx-delta-s fx-muted">جدید</span>';
+            else {
+              var ch = ((en.sum - p0) / p0) * 100;
+              if (Math.abs(ch) < 1) dl = '<span class="fx-delta-s fx-muted">بدون تغییر</span>';
+              else dl = '<span class="fx-delta-s ' + (ch > 0 ? "fx-out" : "fx-in") + '">' + (ch > 0 ? "▲ " : "▼ ") + toFa(Math.round(Math.abs(ch))) + "٪</span>";
+            }
+          }
+          h += '<li><i class="fx-dot" style="background:' + en.color + '"></i><span class="fx-leg-name">' + esc(en.name) + dl + "</span>" +
+            '<span class="fx-leg-pct">' + (pct < 0.5 ? "&lt;۱" : toFa(Math.round(pct))) + "٪</span>" +
+            '<span class="fx-num">' + fmt(en.sum) + "</span></li>";
+        });
+        h += "</ul>" + (prev ? '<p class="fx-muted">درصد تغییر نسبت به دوره‌ی قبل از همین بازه است.</p>' : "") + "</section>";
+
+        var exps = cur.filter(function (t) { return t.type === "expense"; });
+        var top5 = exps.slice().sort(function (a, b) { return b.amount - a.amount; }).slice(0, 5);
+        var byDay = {}, ws = [0, 0, 0, 0, 0, 0, 0];
+        exps.forEach(function (t) {
+          byDay[t.date] = (byDay[t.date] || 0) + t.amount;
+          ws[fromIso(t.date).getDay()] += t.amount;
+        });
+        var bd = Object.keys(byDay).sort(function (a, b) { return byDay[b] - byDay[a]; })[0];
+        var wmax = Math.max.apply(null, ws);
+        h += '<section class="fx-section"><h2 class="fx-h2">پرخرج‌ترین‌ها</h2><ul class="fx-top">';
+        top5.forEach(function (t) {
+          h += '<li class="fx-row"><div class="fx-row-main"><div class="fx-row-cat">' + esc(t.cat) + '</div><div class="fx-row-note">' + jShort(t.date) + (t.note ? "، " + esc(t.note) : "") + "</div></div>" +
+            '<div class="fx-row-amt fx-out" dir="ltr">−' + fmt(t.amount) + "</div></li>";
+        });
+        h += '</ul><div class="fx-facts"><div><span>پرخرج‌ترین روز</span><b>' + weekdayFa(fromIso(bd)) + "، " + jShort(bd) + " (" + fmt(byDay[bd]) + " تومان)</b></div></div>" +
+          '<div class="fx-cell-l" style="margin-top:14px">مجموع خرج به تفکیک روز هفته</div><div class="fx-wk">';
+        WK_ORDER.forEach(function (wd) {
+          h += '<div class="fx-wk-col' + (ws[wd] === wmax ? " max" : "") + '"><div class="fx-wk-bw"><div class="fx-wk-bar" style="height:' + (wmax ? (ws[wd] / wmax) * 100 : 0) + '%"></div></div><span>' + WK_SHORT[wd] + "</span></div>";
+        });
+        h += "</div></section>";
+      }
+    }
+    h += trendHtml() + forecastHtml() + "</main>";
+    return h;
+  }
+
+  function groupsHtml(list) {
+    var groups = [], h = "";
+    list.forEach(function (t) {
+      var last = groups[groups.length - 1];
+      if (last && last.date === t.date) last.items.push(t); else groups.push({ date: t.date, items: [t] });
+    });
+    groups.forEach(function (g) {
+      h += '<div class="fx-day"><div class="fx-day-head">' + weekdayFa(fromIso(g.date)) + "، " + jLabel(g.date) + "</div><ul>";
+      g.items.forEach(function (t) {
+        h += '<li class="fx-row"><div class="fx-row-main"><div class="fx-row-cat">' + esc(t.cat) + "</div>" +
+          (t.note ? '<div class="fx-row-note">' + esc(t.note) + "</div>" : "") + "</div>" +
+          '<div class="fx-row-amt ' + (t.type === "income" ? "fx-in" : "fx-out") + '" dir="ltr">' + (t.type === "income" ? "+" : "−") + fmt(t.amount) + "</div>" +
+          (ui.confirmId === t.id
+            ? '<div class="fx-confirm"><button class="fx-del-yes" data-act="delyes" data-id="' + t.id + '">حذف</button><button class="fx-del-no" data-act="delno">لغو</button></div>'
+            : '<button class="fx-icon fx-trash" data-act="askdel" data-id="' + t.id + '" aria-label="حذف تراکنش">' + ico(I_TRASH, 18) + "</button>") +
+          "</li>";
+      });
+      h += "</ul></div>";
+    });
+    return h;
+  }
+
+  function txListHtml() {
+    var q = norm(ui.q);
+    if (q) {
+      var res = data.tx.filter(function (t) { return norm(t.cat + " " + (t.note || "") + " " + t.amount).indexOf(q) !== -1; }).sort(cmpDesc);
+      if (!res.length) return '<p class="fx-empty">نتیجه‌ای پیدا نشد.</p>';
+      var inc = sum(res, "income"), exp = sum(res, "expense");
+      return '<div class="fx-search-sum"><span>' + toFa(res.length) + " نتیجه از همه ماه‌ها</span>" +
+        (exp ? '<span class="fx-out">هزینه ' + fmt(exp) + "</span>" : "") + (inc ? '<span class="fx-in">درآمد ' + fmt(inc) + "</span>" : "") + "</div>" +
+        groupsHtml(res.slice(0, 100)) + (res.length > 100 ? '<p class="fx-muted">فقط ۱۰۰ نتیجه‌ی اول نمایش داده شد.</p>' : "");
+    }
+    var mt = monthTxs();
+    if (!mt.length) return '<p class="fx-empty">برای این ماه تراکنشی ثبت نشده. با دکمه پایین صفحه اولین مورد را اضافه کن.</p>';
+    return groupsHtml(mt);
+  }
+
   /* ---------- نمایش ---------- */
   function setupHtml() {
     return '<div class="fx-setup">' +
@@ -380,6 +698,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
   }
 
   function readyHtml() {
+    return ui.tab === "reports" ? reportsHtml() : homeHtml();
+  }
+
+  function homeHtml() {
     var mt = monthTxs();
     var income = sum(mt, "income"), expense = sum(mt, "expense");
     var balance = income - expense;
@@ -447,30 +769,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
     }
 
     // تراکنش‌ها
-    h += '<section class="fx-section"><h2 class="fx-h2">تراکنش‌ها</h2>';
-    if (!mt.length) {
-      h += '<p class="fx-empty">برای این ماه تراکنشی ثبت نشده. با دکمه پایین صفحه اولین مورد را اضافه کن.</p>';
-    } else {
-      var groups = [];
-      mt.forEach(function (t) {
-        var last = groups[groups.length - 1];
-        if (last && last.date === t.date) last.items.push(t); else groups.push({ date: t.date, items: [t] });
-      });
-      groups.forEach(function (g) {
-        h += '<div class="fx-day"><div class="fx-day-head">' + weekdayFa(fromIso(g.date)) + "، " + jLabel(g.date) + "</div><ul>";
-        g.items.forEach(function (t) {
-          h += '<li class="fx-row"><div class="fx-row-main"><div class="fx-row-cat">' + esc(t.cat) + "</div>" +
-            (t.note ? '<div class="fx-row-note">' + esc(t.note) + "</div>" : "") + "</div>" +
-            '<div class="fx-row-amt ' + (t.type === "income" ? "fx-in" : "fx-out") + '" dir="ltr">' + (t.type === "income" ? "+" : "−") + fmt(t.amount) + "</div>" +
-            (ui.confirmId === t.id
-              ? '<div class="fx-confirm"><button class="fx-del-yes" data-act="delyes" data-id="' + t.id + '">حذف</button><button class="fx-del-no" data-act="delno">لغو</button></div>'
-              : '<button class="fx-icon fx-trash" data-act="askdel" data-id="' + t.id + '" aria-label="حذف تراکنش">' + ico(I_TRASH, 18) + "</button>") +
-            "</li>";
-        });
-        h += "</ul></div>";
-      });
-    }
-    h += "</section>";
+    h += '<section class="fx-section"><h2 class="fx-h2">تراکنش‌ها</h2>' +
+      '<div class="fx-search"><input class="fx-text" type="search" data-in="search" placeholder="جستجو در همه تراکنش‌ها (دسته، توضیح، مبلغ)" value="' + esc(ui.q) + '"></div>' +
+      '<div id="txlist">' + txListHtml() + "</div></section>";
 
     // پایین صفحه
     h += '<footer class="fx-foot"><div class="fx-muted">موجودی کل (همه ماه‌ها): <span class="fx-num" dir="ltr">' + (total < 0 ? "−" : "") + fmt(Math.abs(total)) + "</span> تومان</div>";
@@ -520,7 +821,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
     else if (phase === "loading") app.innerHTML = '<div class="fx-center"><p class="fx-muted">در حال بارگذاری از گیت‌هاب…</p></div>';
     else if (phase === "error") app.innerHTML = errorHtml();
     else app.innerHTML = readyHtml();
-    document.getElementById("fab").style.display = phase === "ready" ? "flex" : "none";
+    var ready = phase === "ready";
+    document.getElementById("fab").style.display = ready && ui.tab === "home" ? "flex" : "none";
+    document.getElementById("tabs").style.display = ready ? "flex" : "none";
+    document.getElementById("tab-home").className = ui.tab === "home" ? "on" : "";
+    document.getElementById("tab-reports").className = ui.tab === "reports" ? "on" : "";
+    document.body.style.paddingBottom = ready ? (ui.tab === "home" ? "150px" : "84px") : "";
     renderStatus();
   }
 
@@ -588,6 +894,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
         break;
       }
       case "reload": loadAll(); break;
+      case "tab": ui.tab = v; ui.confirmId = null; render(); window.scrollTo(0, 0); break;
+      case "range": ui.range = v; render(); break;
+      case "trendsel": ui.trendSel = parseInt(el.dataset.i, 10); render(); break;
       case "changecfg": prefill = cfg ? { owner: cfg.owner, repo: cfg.repo } : prefill; clearCfg(); cfg = null; phase = "setup"; setupErr = ""; render(); break;
       case "prev": shiftMonth(-1); break;
       case "next": shiftMonth(1); break;
@@ -657,6 +966,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
       el.value = faNum(r2);
     } else if (k === "note") ui.form.note = el.value;
     else if (k === "newcat") ui.newCat = el.value;
+    else if (k === "search") {
+      ui.q = el.value;
+      var box = document.getElementById("txlist");
+      if (box) box.innerHTML = txListHtml();
+    }
   });
 
   document.addEventListener("change", function (e) {
