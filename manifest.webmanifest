@@ -1,6 +1,6 @@
 {
-  "name": "دخل و خرج",
-  "short_name": "دخل و خرج",
+  "name": "Mizan",
+  "short_name": "Mizan",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
@@ -9,7 +9,16 @@
   "background_color": "#12332D",
   "theme_color": "#12332D",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
