@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دخل و خرج</title>
+<meta name="theme-color" content="#12332D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دخل و خرج">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#12332D;--bg:#EDF1EE;--line:#D3DCD7;--in:#1F7A5C;--out:#B3432E;--saffron:#E3A72F;--muted:#5C6F68}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body{color:#16231F;line-height:1.7;font-size:15px;padding-bottom:96px;
+  font-family:Vazirmatn,"IRANSans",Tahoma,"Segoe UI",system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+input{font-family:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+.fx-center{display:flex;align-items:center;justify-content:center;min-height:60vh;text-align:center;padding:24px}
+.fx-muted{color:var(--muted);font-size:13px}
+.fx-num{font-variant-numeric:tabular-nums}
+
+.fx-hero{background:var(--ink);color:#F3EFE4;padding:calc(14px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 28px 28px}
+.fx-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.fx-month{font-size:17px;font-weight:600}
+.fx-icon{background:transparent;border:0;color:inherit;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0}
+.fx-status{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:0;color:#F3EFE4;border-radius:999px;padding:3px 12px;font-size:12px;margin-bottom:12px;text-align:right}
+.fx-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#8FE0BE;flex:none}
+.fx-status.saving::before{background:var(--saffron)}
+.fx-status.error{background:rgba(242,154,133,.2)}
+.fx-status.error::before{background:#F29A85}
+.fx-balance-label{font-size:13px;opacity:.75}
+.fx-balance{font-size:44px;font-weight:700;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.fx-unit{font-size:13px;opacity:.75;margin-bottom:16px}
+.fx-split{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.12);gap:3px}
+.fx-split-in{background:#6FD1A8;border-radius:4px}
+.fx-split-out{background:#F29A85;border-radius:4px}
+.fx-sums{display:flex;gap:32px;margin-top:12px}
+.fx-sum-label{font-size:12px;opacity:.75}
+.fx-sum{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.fx-in-on-dark{color:#8FE0BE}
+.fx-out-on-dark{color:#F8B3A3}
+
+.fx-main{padding:8px 20px 0;max-width:640px;margin:0 auto}
+.fx-section{margin-top:26px}
+.fx-h2{font-size:15px;font-weight:700;margin:0 0 10px;color:var(--ink)}
+.fx-cats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fx-cat-row{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.fx-bar{height:6px;background:var(--line);border-radius:3px;margin-top:4px;overflow:hidden}
+.fx-bar span{display:block;height:100%;background:var(--out);border-radius:3px}
+.fx-bar-lg{height:10px;border-radius:5px;margin-top:8px}
+.fx-bar-lg span{background:var(--in)}
+.fx-bar-lg span.over{background:var(--out)}
+.fx-budget-note{font-size:13px;margin-top:6px}
+
+.fx-chart{display:flex;gap:4px}
+.fx-col{flex:1;background:transparent;border:0;border-radius:12px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted)}
+.fx-col.on{background:rgba(18,51,45,.08);color:var(--ink);font-weight:700}
+.fx-bars{height:110px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.fx-b-in,.fx-b-out{display:block;width:40%;max-width:18px;border-radius:4px 4px 0 0}
+.fx-b-in{background:var(--in)}
+.fx-b-out{background:var(--out)}
+.fx-col-label{font-size:11.5px;white-space:nowrap}
+.fx-legend{display:flex;gap:16px;align-items:center;font-size:12.5px;margin-top:6px;flex-wrap:wrap}
+.fx-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:6px;vertical-align:middle}
+.fx-dot-in{background:var(--in)}
+.fx-dot-out{background:var(--out)}
+
+.fx-empty{color:var(--muted);padding:18px 0}
+.fx-day{margin-bottom:14px}
+.fx-day-head{font-size:12.5px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--line)}
+.fx-day ul{list-style:none;margin:0;padding:0}
+.fx-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fx-row-main{flex:1;min-width:0}
+.fx-row-cat{font-weight:600}
+.fx-row-note{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx-row-amt{font-weight:600;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.fx-in{color:var(--in)}
+.fx-out{color:var(--out)}
+.fx-trash{color:var(--muted);width:36px;height:36px}
+.fx-confirm{display:flex;gap:6px}
+.fx-del-yes{background:var(--out);color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:13px}
+.fx-del-no{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px}
+
+.fx-foot{margin:28px 0 12px;display:grid;gap:10px;text-align:center}
+.fx-link{background:none;border:0;color:var(--muted);font-size:12.5px;text-decoration:underline;padding:4px}
+.fx-reset-confirm{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;flex-wrap:wrap}
+
+.fx-fab-wrap{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(18px + env(safe-area-inset-bottom));display:none;justify-content:center;
+  background:linear-gradient(to top,var(--bg) 60%,rgba(237,241,238,0))}
+.fx-fab{background:var(--saffron);color:#2A1E00;border:0;border-radius:999px;padding:14px 28px;font-size:16px;font-weight:700;
+  display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(18,51,45,.25);width:100%;max-width:400px;justify-content:center}
+
+.fx-overlay{position:fixed;inset:0;background:rgba(10,25,22,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.fx-sheet{background:#FBFCFB;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 20px calc(24px + env(safe-area-inset-bottom))}
+.fx-sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.fx-sheet-head h2{margin:0;font-size:17px}
+.fx-seg{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.fx-seg button{border:0;background:transparent;padding:10px;border-radius:9px;font-size:15px;color:var(--muted);font-weight:600}
+.fx-seg button.on.out{background:var(--out);color:#fff}
+.fx-seg button.on.inc{background:var(--in);color:#fff}
+.fx-field{display:block;margin-bottom:14px}
+.fx-field>span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.fx-amount{width:100%;font-size:30px;font-weight:700;border:0;border-bottom:2px solid var(--line);background:transparent;padding:4px 0;color:var(--ink);text-align:right}
+.fx-amount::placeholder{color:#B5C1BB}
+.fx-text{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.fx-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;color:#16231F}
+.fx-chip.on{background:var(--ink);color:#F3EFE4;border-color:var(--ink)}
+.fx-chip-wrap{position:relative;display:inline-block}
+.fx-chip-x{position:absolute;top:-6px;left:-4px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--out);display:flex;align-items:center;justify-content:center;padding:0}
+.fx-chip-add{border-style:dashed;color:var(--ink);background:transparent}
+.fx-date{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:16px;background:#fff;color:#16231F}
+.fx-addcat{display:flex;gap:8px;align-items:center;margin-top:10px}
+.fx-addcat .fx-text{flex:1;min-width:0}
+.fx-mini-save{background:var(--ink);color:#F3EFE4;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;white-space:nowrap}
+.fx-save{width:100%;background:var(--ink);color:#F3EFE4;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;margin-top:6px}
+.fx-save:disabled{opacity:.4;cursor:not-allowed}
+
+.fx-setup{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 22px 24px}
+.fx-setup h1{font-size:22px;margin:0 0 6px;color:var(--ink)}
+.fx-setup p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.fx-setup .fx-field{margin-bottom:16px}
+.fx-ltr{direction:ltr;text-align:left}
+.fx-error{background:#F8DDD6;color:#7A2616;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.fx-btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+
+@media (prefers-reduced-motion:no-preference){
+  .fx-sheet{animation:fxUp .2s ease-out}
+  @keyframes fxUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="fx-fab-wrap" id="fab">
+  <button class="fx-fab" data-act="open">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>
+    ثبت تراکنش
+  </button>
+</div>
+<div id="sheet"></div>
+<noscript><p style="padding:24px">برای استفاده از این برنامه جاوااسکریپت باید فعال باشد.</p></noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- ثابت‌ها و ابزارها ---------- */
+  var FA = "۰۱۲۳۴۵۶۷۸۹", AR = "٠١٢٣٤٥٦٧٨٩";
+  var MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+  var EXP = ["خوراک","حمل‌ونقل","قبوض","اجاره","خرید","سلامت","تفریح","سایر"];
+  var INC = ["حقوق","کار آزاد","هدیه","سایر"];
+
+  var toFa = function (n) { return String(n).replace(/\d/g, function (d) { return FA[d]; }); };
+  var toEn = function (s) {
+    return String(s)
+      .replace(/[۰-۹]/g, function (d) { return FA.indexOf(d); })
+      .replace(/[٠-٩]/g, function (d) { return AR.indexOf(d); });
+  };
+  var fmt = function (n) { return toFa(Math.round(n).toLocaleString("en-US")).replace(/,/g, "٬"); };
+  var faNum = function (raw) { return raw ? fmt(Number(raw)) : ""; };
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  var jfmt = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn", { year: "numeric", month: "numeric", day: "numeric" });
+  function jparts(date) {
+    var o = {};
+    jfmt.formatToParts(date).forEach(function (p) {
+      if (p.type === "year" || p.type === "month" || p.type === "day") o[p.type] = parseInt(p.value, 10);
+    });
+    return o;
+  }
+  function isoOf(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function fromIso(s) { return new Date(s + "T12:00:00"); }
+  function weekdayFa(d) { return new Intl.DateTimeFormat("fa-IR", { weekday: "long" }).format(d); }
+  function jLabel(iso) {
+    var j = jparts(fromIso(iso));
+    return toFa(j.day) + " " + MONTHS[j.month - 1] + " " + toFa(j.year);
+  }
+  function yesterdayIso() { var d = new Date(); d.setDate(d.getDate() - 1); return isoOf(d); }
+
+  function b64decode(b) {
+    var bin = atob(b.replace(/\s/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function b64encode(s) {
+    var bytes = new TextEncoder().encode(s), bin = "";
+    for (var i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+
+  function ico(path, size, sw) {
+    return '<svg width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg>";
+  }
+  var I_RIGHT = '<path d="m9 18 6-6-6-6"/>';
+  var I_LEFT = '<path d="m15 18-6-6 6-6"/>';
+  var I_X = '<path d="M18 6 6 18M6 6l12 12"/>';
+  var I_TRASH = '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>';
+
+  /* ---------- تنظیمات اتصال (فقط روی همین دستگاه) ---------- */
+  var CFG_KEY = "dakhlkharj_cfg";
+  var memCfg = null;
+  function loadCfg() {
+    try { var s = localStorage.getItem(CFG_KEY); return s ? JSON.parse(s) : memCfg; } catch (e) { return memCfg; }
+  }
+  function saveCfg(c) { memCfg = c; try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {} }
+  function clearCfg() { memCfg = null; try { localStorage.removeItem(CFG_KEY); } catch (e) {} }
+
+  /* ---------- وضعیت برنامه ---------- */
+  var cfg = loadCfg();
+  var data = emptyData();
+  var sha = null;
+  var phase = cfg ? "loading" : "setup"; // setup | loading | ready | error
+  var errMsg = "";
+  var setupErr = "";
+  var prefill = cfg ? { owner: cfg.owner, repo: cfg.repo } : { owner: "", repo: "finance-data" };
+  var saveState = "idle"; // idle | saving | saved | error
+  var saveErr = "";
+  var dirty = false, running = false;
+
+  var now = new Date();
+  var tj = jparts(now);
+  var view = { y: tj.year, m: tj.month };
+  var ui = {
+    sheet: false, confirmId: null, confirmReset: false, confirmLogout: false,
+    editBudget: false, budgetInput: "", addingCat: false, newCat: "",
+    form: { type: "expense", amount: "", cat: EXP[0], note: "", date: isoOf(now) }
+  };
+
+  function emptyData() { return { tx: [], custom: { expense: [], income: [] }, budget: 0 }; }
+  function fail(msg) { var e = new Error(msg); e.userMsg = msg; return e; }
+
+  /* ---------- ارتباط با GitHub ---------- */
+  function gh(path, opts) {
+    opts = opts || {};
+    var headers = { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + cfg.token };
+    if (opts.body) headers["Content-Type"] = "application/json";
+    return fetch("https://api.github.com" + path, { method: opts.method || "GET", headers: headers, body: opts.body });
+  }
+  function repoPath() { return "/repos/" + encodeURIComponent(cfg.owner) + "/" + encodeURIComponent(cfg.repo); }
+
+  function parseData(text) {
+    var d;
+    try { d = JSON.parse(text); } catch (e) { throw fail("فایل data.json خراب است. برای جلوگیری از پاک شدن داده‌ها، ذخیره‌ی جدید انجام نمی‌شود."); }
+    return {
+      tx: Array.isArray(d.tx) ? d.tx : [],
+      custom: {
+        expense: (d.custom && Array.isArray(d.custom.expense)) ? d.custom.expense : [],
+        income: (d.custom && Array.isArray(d.custom.income)) ? d.custom.income : []
+      },
+      budget: d.budget || 0
+    };
+  }
+
+  async function loadAll() {
+    phase = "loading"; render();
+    try {
+      var r = await gh(repoPath() + "?t=" + Date.now());
+      if (r.status === 401) throw fail("توکن معتبر نیست یا منقضی شده.");
+      if (r.status === 404) throw fail("ریپو پیدا نشد یا توکن به آن دسترسی ندارد. نام کاربری، نام ریپو و دسترسی توکن را بررسی کن.");
+      if (!r.ok) throw fail("خطا از سمت گیت‌هاب (کد " + r.status + ").");
+      var repo = await r.json();
+      if (!repo.private) throw fail("این ریپو عمومی است و داده‌هایت برای همه قابل مشاهده می‌شود. یک ریپوی خصوصی (Private) بساز و از آن استفاده کن.");
+      var f = await gh(repoPath() + "/contents/data.json?t=" + Date.now());
+      if (f.status === 404) { sha = null; data = emptyData(); }
+      else if (f.ok) {
+        var j = await f.json();
+        sha = j.sha;
+        data = parseData(b64decode(j.content));
+      } else if (f.status === 401) throw fail("توکن معتبر نیست یا منقضی شده.");
+      else throw fail("خواندن داده‌ها ممکن نشد (کد " + f.status + ").");
+      phase = "ready"; saveState = "idle"; saveErr = "";
+    } catch (e) {
+      phase = "error";
+      errMsg = e.userMsg || "اتصال به گیت‌هاب برقرار نشد. اینترنت یا VPN را بررسی کن.";
+    }
+    render();
+  }
+
+  function touch() { dirty = true; if (!running) flush(); else renderStatus(); }
+
+  async function flush() {
+    running = true;
+    while (dirty) {
+      dirty = false;
+      saveState = "saving"; renderStatus();
+      try {
+        var payload = JSON.stringify({ version: 1, tx: data.tx, custom: data.custom, budget: data.budget }, null, 1);
+        var body = { message: "update " + new Date().toISOString(), content: b64encode(payload) };
+        if (sha) body.sha = sha;
+        var r = await gh(repoPath() + "/contents/data.json", { method: "PUT", body: JSON.stringify(body) });
+        if (r.ok) {
+          var j = await r.json();
+          sha = j.content.sha;
+          saveState = "saved"; saveErr = "";
+        } else {
+          saveState = "error";
+          if (r.status === 409 || r.status === 422) saveErr = "داده روی دستگاه دیگری تغییر کرده؛ صفحه را دوباره باز کن";
+          else if (r.status === 401) saveErr = "توکن معتبر نیست";
+          else if (r.status === 403 || r.status === 404) saveErr = "توکن اجازه‌ی نوشتن ندارد";
+          else saveErr = "خطای گیت‌هاب " + r.status;
+          break;
+        }
+      } catch (e) {
+        saveState = "error"; saveErr = "اتصال برقرار نشد";
+        break;
+      }
+    }
+    running = false;
+    renderStatus();
+  }
+
+  window.addEventListener("beforeunload", function (e) {
+    if (running || saveState === "error") { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  /* ---------- محاسبات ---------- */
+  function sum(arr, type) { return arr.filter(function (t) { return t.type === type; }).reduce(function (s, t) { return s + t.amount; }, 0); }
+  function catsFor(t) { return (t === "expense" ? EXP : INC).concat(data.custom[t]); }
+  function monthTxs() {
+    return data.tx.filter(function (t) {
+      var j = jparts(fromIso(t.date));
+      return j.year === view.y && j.month === view.m;
+    }).sort(function (a, b) { return a.date === b.date ? b.id - a.id : (a.date < b.date ? 1 : -1); });
+  }
+  function chartData() {
+    var sums = {};
+    data.tx.forEach(function (t) {
+      var j = jparts(fromIso(t.date)), k = j.year + "-" + j.month;
+      if (!sums[k]) sums[k] = { i: 0, e: 0 };
+      if (t.type === "income") sums[k].i += t.amount; else sums[k].e += t.amount;
+    });
+    var arr = [], max = 1;
+    for (var n = 5; n >= 0; n--) {
+      var m = view.m - n, y = view.y;
+      while (m < 1) { m += 12; y -= 1; }
+      var s = sums[y + "-" + m] || { i: 0, e: 0 };
+      arr.push({ y: y, m: m, i: s.i, e: s.e });
+      max = Math.max(max, s.i, s.e);
+    }
+    return { arr: arr, max: max };
+  }
+
+  /* ---------- نمایش ---------- */
+  function setupHtml() {
+    return '<div class="fx-setup">' +
+      "<h1>اتصال به ریپوی خصوصی</h1>" +
+      "<p>داده‌های دخل و خرجت داخل یک ریپوی خصوصی در گیت‌هاب خودت ذخیره می‌شوند. توکن فقط روی همین دستگاه می‌ماند.</p>" +
+      (setupErr ? '<div class="fx-error">' + esc(setupErr) + "</div>" : "") +
+      '<label class="fx-field"><span>نام کاربری گیت‌هاب</span><input class="fx-text fx-ltr" id="s-owner" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(prefill.owner) + '"></label>' +
+      '<label class="fx-field"><span>نام ریپوی داده (باید Private باشد)</span><input class="fx-text fx-ltr" id="s-repo" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(prefill.repo) + '"></label>' +
+      '<label class="fx-field"><span>توکن (Fine-grained، دسترسی Contents: Read and write)</span><input class="fx-text fx-ltr" id="s-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' +
+      '<button class="fx-save" data-act="connect">اتصال</button>' +
+      "</div>";
+  }
+
+  function errorHtml() {
+    return '<div class="fx-center"><div>' +
+      '<div class="fx-error">' + esc(errMsg) + "</div>" +
+      '<div class="fx-btn-row">' +
+      '<button class="fx-mini-save" data-act="reload">تلاش دوباره</button>' +
+      '<button class="fx-del-no" data-act="changecfg">تغییر تنظیمات اتصال</button>' +
+      "</div></div></div>";
+  }
+
+  function readyHtml() {
+    var mt = monthTxs();
+    var income = sum(mt, "income"), expense = sum(mt, "expense");
+    var balance = income - expense;
+    var total = sum(data.tx, "income") - sum(data.tx, "expense");
+    var flow = income + expense;
+    var incPct = flow ? (income / flow) * 100 : 50;
+    var h = "";
+
+    h += '<header class="fx-hero">' +
+      '<div class="fx-nav">' +
+      '<button class="fx-icon" data-act="prev" aria-label="ماه قبل">' + ico(I_RIGHT) + "</button>" +
+      '<div class="fx-month">' + MONTHS[view.m - 1] + " " + toFa(view.y) + "</div>" +
+      '<button class="fx-icon" data-act="next" aria-label="ماه بعد">' + ico(I_LEFT) + "</button>" +
+      "</div>" +
+      '<button class="fx-status" id="status" data-act="retry"></button>' +
+      '<div class="fx-balance-label">مانده این ماه</div>' +
+      '<div class="fx-balance" dir="ltr">' + (balance < 0 ? "−" : "") + fmt(Math.abs(balance)) + "</div>" +
+      '<div class="fx-unit">تومان</div>' +
+      '<div class="fx-split" aria-hidden="true"><span class="fx-split-in" style="width:' + incPct + '%"></span><span class="fx-split-out" style="width:' + (100 - incPct) + '%"></span></div>' +
+      '<div class="fx-sums"><div><div class="fx-sum-label">درآمد</div><div class="fx-sum fx-in-on-dark">' + fmt(income) + "</div></div>" +
+      '<div><div class="fx-sum-label">هزینه</div><div class="fx-sum fx-out-on-dark">' + fmt(expense) + "</div></div></div>" +
+      "</header>";
+
+    h += '<main class="fx-main">';
+
+    // نمودار ۶ ماه
+    var ch = chartData();
+    var bar = function (v) { return "height:" + (v / ch.max) * 100 + "%;min-height:" + (v > 0 ? 3 : 0) + "px"; };
+    h += '<section class="fx-section"><h2 class="fx-h2">۶ ماه اخیر</h2><div class="fx-chart">';
+    ch.arr.forEach(function (a) {
+      var on = a.y === view.y && a.m === view.m;
+      h += '<button class="fx-col' + (on ? " on" : "") + '" data-act="gomonth" data-y="' + a.y + '" data-m="' + a.m + '" aria-label="' + MONTHS[a.m - 1] + ": درآمد " + fmt(a.i) + "، هزینه " + fmt(a.e) + '">' +
+        '<div class="fx-bars"><span class="fx-b-in" style="' + bar(a.i) + '"></span><span class="fx-b-out" style="' + bar(a.e) + '"></span></div>' +
+        '<span class="fx-col-label">' + MONTHS[a.m - 1] + "</span></button>";
+    });
+    h += '</div><div class="fx-legend"><span><i class="fx-dot fx-dot-in"></i>درآمد</span><span><i class="fx-dot fx-dot-out"></i>هزینه</span><span class="fx-muted">روی هر ماه بزن تا باز شود</span></div></section>';
+
+    // سقف هزینه
+    h += '<section class="fx-section"><h2 class="fx-h2">سقف هزینه ماهانه</h2>';
+    if (ui.editBudget) {
+      h += '<div class="fx-addcat"><input class="fx-text" id="budgetin" data-in="budget" inputmode="numeric" placeholder="مثلاً ۲۰٬۰۰۰٬۰۰۰ تومان" value="' + faNum(ui.budgetInput) + '">' +
+        '<button class="fx-mini-save" data-act="savebudget">ذخیره</button><button class="fx-del-no" data-act="cancelbudget">لغو</button></div>';
+    } else if (data.budget > 0) {
+      var over = expense > data.budget;
+      h += '<div><div class="fx-cat-row"><span class="fx-num">' + fmt(expense) + " از " + fmt(data.budget) + ' تومان</span><button class="fx-link" data-act="editbudget">ویرایش</button></div>' +
+        '<div class="fx-bar fx-bar-lg"><span class="' + (over ? "over" : "") + '" style="width:' + Math.min(100, (expense / data.budget) * 100) + '%"></span></div>' +
+        '<div class="fx-budget-note ' + (over ? "fx-out" : "fx-in") + '">' +
+        (over ? fmt(expense - data.budget) + " تومان بیشتر از سقف خرج کرده‌ای" : fmt(data.budget - expense) + " تومان تا سقف باقی مانده") + "</div></div>";
+    } else {
+      h += '<button class="fx-link" data-act="editbudget">تعیین سقف هزینه برای هر ماه</button>';
+    }
+    h += "</section>";
+
+    // دسته‌ها
+    var m = {};
+    mt.filter(function (t) { return t.type === "expense"; }).forEach(function (t) { m[t.cat] = (m[t.cat] || 0) + t.amount; });
+    var byCat = Object.keys(m).map(function (k) { return [k, m[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    if (byCat.length) {
+      h += '<section class="fx-section"><h2 class="fx-h2">هزینه‌ها به تفکیک دسته</h2><ul class="fx-cats">';
+      byCat.forEach(function (c) {
+        h += '<li><div class="fx-cat-row"><span>' + esc(c[0]) + '</span><span class="fx-num">' + fmt(c[1]) + "</span></div>" +
+          '<div class="fx-bar"><span style="width:' + (c[1] / expense) * 100 + '%"></span></div></li>';
+      });
+      h += "</ul></section>";
+    }
+
+    // تراکنش‌ها
+    h += '<section class="fx-section"><h2 class="fx-h2">تراکنش‌ها</h2>';
+    if (!mt.length) {
+      h += '<p class="fx-empty">برای این ماه تراکنشی ثبت نشده. با دکمه پایین صفحه اولین مورد را اضافه کن.</p>';
+    } else {
+      var groups = [];
+      mt.forEach(function (t) {
+        var last = groups[groups.length - 1];
+        if (last && last.date === t.date) last.items.push(t); else groups.push({ date: t.date, items: [t] });
+      });
+      groups.forEach(function (g) {
+        h += '<div class="fx-day"><div class="fx-day-head">' + weekdayFa(fromIso(g.date)) + "، " + jLabel(g.date) + "</div><ul>";
+        g.items.forEach(function (t) {
+          h += '<li class="fx-row"><div class="fx-row-main"><div class="fx-row-cat">' + esc(t.cat) + "</div>" +
+            (t.note ? '<div class="fx-row-note">' + esc(t.note) + "</div>" : "") + "</div>" +
+            '<div class="fx-row-amt ' + (t.type === "income" ? "fx-in" : "fx-out") + '" dir="ltr">' + (t.type === "income" ? "+" : "−") + fmt(t.amount) + "</div>" +
+            (ui.confirmId === t.id
+              ? '<div class="fx-confirm"><button class="fx-del-yes" data-act="delyes" data-id="' + t.id + '">حذف</button><button class="fx-del-no" data-act="delno">لغو</button></div>'
+              : '<button class="fx-icon fx-trash" data-act="askdel" data-id="' + t.id + '" aria-label="حذف تراکنش">' + ico(I_TRASH, 18) + "</button>") +
+            "</li>";
+        });
+        h += "</ul></div>";
+      });
+    }
+    h += "</section>";
+
+    // پایین صفحه
+    h += '<footer class="fx-foot"><div class="fx-muted">موجودی کل (همه ماه‌ها): <span class="fx-num" dir="ltr">' + (total < 0 ? "−" : "") + fmt(Math.abs(total)) + "</span> تومان</div>";
+    if (data.tx.length) {
+      h += ui.confirmReset
+        ? '<div class="fx-reset-confirm"><span>همه تراکنش‌ها پاک شود؟</span><button class="fx-del-yes" data-act="resetyes">بله، پاک کن</button><button class="fx-del-no" data-act="resetno">لغو</button></div>'
+        : '<button class="fx-link" data-act="resetask">پاک کردن همه تراکنش‌ها</button>';
+    }
+    h += ui.confirmLogout
+      ? '<div class="fx-reset-confirm"><span>توکن از این دستگاه پاک شود؟</span><button class="fx-del-yes" data-act="logoutyes">بله</button><button class="fx-del-no" data-act="logoutno">لغو</button></div>'
+      : '<button class="fx-link" data-act="logoutask">قطع اتصال این دستگاه</button>';
+    h += "</footer></main>";
+    return h;
+  }
+
+  function sheetHtml() {
+    var f = ui.form, cats = catsFor(f.type);
+    var amt = parseInt(f.amount || "0", 10);
+    var h = '<div class="fx-overlay" data-act="overlay"><div class="fx-sheet" role="dialog" aria-label="ثبت تراکنش">' +
+      '<div class="fx-sheet-head"><h2>ثبت تراکنش</h2><button class="fx-icon" data-act="closesheet" aria-label="بستن">' + ico(I_X) + "</button></div>" +
+      '<div class="fx-seg"><button class="' + (f.type === "expense" ? "on out" : "") + '" data-act="type" data-v="expense">هزینه</button>' +
+      '<button class="' + (f.type === "income" ? "on inc" : "") + '" data-act="type" data-v="income">درآمد</button></div>' +
+      '<label class="fx-field"><span>مبلغ (تومان)</span><input class="fx-amount" id="amountin" data-in="amount" inputmode="numeric" placeholder="۰" value="' + faNum(f.amount) + '"></label>' +
+      '<div class="fx-field"><span>دسته</span><div class="fx-chips">';
+    cats.forEach(function (c) {
+      var isCustom = data.custom[f.type].indexOf(c) !== -1;
+      h += '<span class="fx-chip-wrap"><button class="fx-chip' + (f.cat === c ? " on" : "") + '" data-act="cat" data-v="' + esc(c) + '">' + esc(c) + "</button>" +
+        (isCustom ? '<button class="fx-chip-x" data-act="delcat" data-v="' + esc(c) + '" aria-label="حذف دسته ' + esc(c) + '">' + ico(I_X, 12) + "</button>" : "") + "</span>";
+    });
+    h += '<button class="fx-chip fx-chip-add" data-act="toggleadd">+ دسته جدید</button></div>';
+    if (ui.addingCat) {
+      h += '<div class="fx-addcat"><input class="fx-text" id="newcatin" data-in="newcat" maxlength="20" placeholder="نام دسته، مثلاً ورزش" value="' + esc(ui.newCat) + '"><button class="fx-mini-save" data-act="addcat">افزودن</button></div>';
+    }
+    h += "</div>" +
+      '<div class="fx-field"><span>تاریخ: ' + jLabel(f.date) + '</span><div class="fx-chips">' +
+      '<button class="fx-chip' + (f.date === isoOf(new Date()) ? " on" : "") + '" data-act="today">امروز</button>' +
+      '<button class="fx-chip' + (f.date === yesterdayIso() ? " on" : "") + '" data-act="yesterday">دیروز</button>' +
+      '<input type="date" class="fx-date" data-in="date" value="' + f.date + '"></div></div>' +
+      '<label class="fx-field"><span>توضیح (اختیاری)</span><input class="fx-text" data-in="note" placeholder="مثلاً نهار با دوستان" value="' + esc(f.note) + '"></label>' +
+      '<button class="fx-save" id="savebtn" data-act="save"' + (amt ? "" : " disabled") + ">ذخیره</button></div></div>";
+    return h;
+  }
+
+  function render() {
+    var app = document.getElementById("app");
+    if (phase === "setup") app.innerHTML = setupHtml();
+    else if (phase === "loading") app.innerHTML = '<div class="fx-center"><p class="fx-muted">در حال بارگذاری از گیت‌هاب…</p></div>';
+    else if (phase === "error") app.innerHTML = errorHtml();
+    else app.innerHTML = readyHtml();
+    document.getElementById("fab").style.display = phase === "ready" ? "flex" : "none";
+    renderStatus();
+  }
+
+  function renderSheet() {
+    document.getElementById("sheet").innerHTML = ui.sheet ? sheetHtml() : "";
+    document.body.style.overflow = ui.sheet ? "hidden" : "";
+    if (ui.sheet && ui.addingCat) {
+      var el = document.getElementById("newcatin");
+      if (el) el.focus();
+    }
+  }
+
+  function renderStatus() {
+    var el = document.getElementById("status");
+    if (!el) return;
+    el.className = "fx-status " + saveState;
+    el.textContent =
+      saveState === "saving" ? "در حال ذخیره…" :
+      saveState === "saved" ? "ذخیره شد در ریپوی خصوصی" :
+      saveState === "error" ? "ذخیره نشد: " + saveErr + " (برای تلاش دوباره بزن)" :
+      "متصل به ریپوی خصوصی";
+  }
+
+  /* ---------- رویدادها ---------- */
+  function closeSheet() { ui.sheet = false; renderSheet(); }
+
+  function openSheet() {
+    ui.form = { type: "expense", amount: "", cat: EXP[0], note: "", date: isoOf(new Date()) };
+    ui.addingCat = false; ui.newCat = "";
+    ui.sheet = true; renderSheet();
+  }
+
+  function addCat() {
+    var n = ui.newCat.trim(), t = ui.form.type;
+    if (!n) return;
+    if (catsFor(t).indexOf(n) === -1) { data.custom[t].push(n); touch(); }
+    ui.form.cat = n; ui.newCat = ""; ui.addingCat = false;
+    renderSheet();
+  }
+
+  function shiftMonth(d) {
+    var m = view.m + d, y = view.y;
+    if (m < 1) { m = 12; y -= 1; }
+    if (m > 12) { m = 1; y += 1; }
+    view = { y: y, m: m };
+    ui.confirmId = null;
+    render();
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var a = el.dataset.act, v = el.dataset.v;
+    switch (a) {
+      case "connect": {
+        var owner = document.getElementById("s-owner").value.trim().replace(/^@/, "");
+        var repo = document.getElementById("s-repo").value.trim();
+        var token = document.getElementById("s-token").value.trim();
+        prefill = { owner: owner, repo: repo };
+        if (!owner || !repo || !token) { setupErr = "هر سه فیلد را پر کن."; render(); return; }
+        setupErr = "";
+        cfg = { owner: owner, repo: repo, token: token };
+        saveCfg(cfg);
+        loadAll();
+        break;
+      }
+      case "reload": loadAll(); break;
+      case "changecfg": prefill = cfg ? { owner: cfg.owner, repo: cfg.repo } : prefill; clearCfg(); cfg = null; phase = "setup"; setupErr = ""; render(); break;
+      case "prev": shiftMonth(-1); break;
+      case "next": shiftMonth(1); break;
+      case "gomonth": view = { y: parseInt(el.dataset.y, 10), m: parseInt(el.dataset.m, 10) }; ui.confirmId = null; render(); break;
+      case "retry": if (saveState === "error") touch(); break;
+      case "open": openSheet(); break;
+      case "overlay": if (e.target === el) closeSheet(); break;
+      case "closesheet": closeSheet(); break;
+      case "type": ui.form.type = v; ui.form.cat = catsFor(v)[0]; ui.addingCat = false; renderSheet(); break;
+      case "cat": ui.form.cat = v; renderSheet(); break;
+      case "delcat": {
+        var t = ui.form.type;
+        data.custom[t] = data.custom[t].filter(function (x) { return x !== v; });
+        if (ui.form.cat === v) ui.form.cat = catsFor(t)[0];
+        touch(); renderSheet();
+        break;
+      }
+      case "toggleadd": ui.addingCat = !ui.addingCat; renderSheet(); break;
+      case "addcat": addCat(); break;
+      case "today": ui.form.date = isoOf(new Date()); renderSheet(); break;
+      case "yesterday": ui.form.date = yesterdayIso(); renderSheet(); break;
+      case "save": {
+        var f = ui.form, amt = parseInt(f.amount || "0", 10);
+        if (!amt) return;
+        data.tx.push({ id: Date.now(), type: f.type, amount: amt, cat: f.cat, note: f.note.trim(), date: f.date });
+        var j = jparts(fromIso(f.date));
+        view = { y: j.year, m: j.month };
+        closeSheet(); render(); touch();
+        break;
+      }
+      case "askdel": ui.confirmId = parseInt(el.dataset.id, 10); render(); break;
+      case "delno": ui.confirmId = null; render(); break;
+      case "delyes": {
+        var id = parseInt(el.dataset.id, 10);
+        data.tx = data.tx.filter(function (x) { return x.id !== id; });
+        ui.confirmId = null; render(); touch();
+        break;
+      }
+      case "editbudget": ui.editBudget = true; ui.budgetInput = data.budget ? String(data.budget) : ""; render(); break;
+      case "cancelbudget": ui.editBudget = false; render(); break;
+      case "savebudget": data.budget = parseInt(ui.budgetInput || "0", 10); ui.editBudget = false; render(); touch(); break;
+      case "resetask": ui.confirmReset = true; render(); break;
+      case "resetno": ui.confirmReset = false; render(); break;
+      case "resetyes": data.tx = []; ui.confirmReset = false; render(); touch(); break;
+      case "logoutask": ui.confirmLogout = true; render(); break;
+      case "logoutno": ui.confirmLogout = false; render(); break;
+      case "logoutyes":
+        clearCfg(); cfg = null; data = emptyData(); sha = null;
+        ui.confirmLogout = false; prefill = { owner: prefill.owner, repo: prefill.repo };
+        phase = "setup"; render();
+        break;
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    var el = e.target, k = el.dataset && el.dataset.in;
+    if (!k) return;
+    if (k === "amount") {
+      var raw = toEn(el.value).replace(/\D/g, "").slice(0, 13);
+      ui.form.amount = raw;
+      el.value = faNum(raw);
+      var b = document.getElementById("savebtn");
+      if (b) b.disabled = !parseInt(raw || "0", 10);
+    } else if (k === "budget") {
+      var r2 = toEn(el.value).replace(/\D/g, "").slice(0, 13);
+      ui.budgetInput = r2;
+      el.value = faNum(r2);
+    } else if (k === "note") ui.form.note = el.value;
+    else if (k === "newcat") ui.newCat = el.value;
+  });
+
+  document.addEventListener("change", function (e) {
+    var el = e.target;
+    if (el.dataset && el.dataset.in === "date" && el.value) { ui.form.date = el.value; renderSheet(); }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.dataset && e.target.dataset.in === "newcat") { e.preventDefault(); addCat(); }
+  });
+
+  /* ---------- شروع ---------- */
+  render();
+  if (cfg) loadAll();
+})();
+</script>
+</body>
+</html>
