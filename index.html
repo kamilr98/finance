@@ -355,7 +355,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
   var tj = jparts(now);
   var view = { y: tj.year, m: tj.month };
   var ui = {
-    tab: "home", range: "month", q: "", trendSel: null, editId: null,
+    tab: "home", range: "month", q: "", trendSel: null, editId: null, catSel: null,
     sheet: false, confirmId: null, confirmReset: false, confirmLogout: false,
     editBudget: false, budgetInput: "", addingCat: false, newCat: "",
     form: { type: "expense", amount: "", cat: EXP[0], note: "", date: isoOf(now) }
@@ -603,6 +603,28 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
     return h + "</div></section>";
   }
 
+  function catTxHtml(cur) {
+    var by = {}, order = [];
+    cur.forEach(function (t) {
+      var k = t.type + "|" + t.cat;
+      if (!by[k]) { by[k] = { k: k, name: t.cat, type: t.type, list: [], sum: 0 }; order.push(by[k]); }
+      by[k].list.push(t); by[k].sum += t.amount;
+    });
+    order.sort(function (a, b) { return b.sum - a.sum; });
+    var sel = by[ui.catSel] || null;
+    var h = '<section class="fx-section"><h2 class="fx-h2">تراکنش‌ها به تفکیک دسته</h2><div class="fx-chips">';
+    order.forEach(function (c) {
+      h += '<button class="fx-chip' + (sel && sel.k === c.k ? " on" : "") + '" data-act="catsel" data-v="' + esc(c.k) + '">' +
+        esc(c.name) + (c.type === "income" ? " (درآمد)" : "") + " · " + toFa(c.list.length) + "</button>";
+    });
+    h += "</div>";
+    if (sel) {
+      h += '<div class="fx-search-sum"><span>' + toFa(sel.list.length) + " تراکنش</span><span>جمع: " + fmt(sel.sum) + " تومان</span></div>" +
+        groupsHtml(sel.list.slice().sort(function (a, b) { return a.date === b.date ? b.id - a.id : (a.date < b.date ? 1 : -1); }));
+    } else h += '<p class="fx-hint">یک دسته را انتخاب کن تا تراکنش‌هایش را ببینی.</p>';
+    return h + "</section>";
+  }
+
   function reportsHtml() {
     var info = rangeInfo();
     var cur = inRange(data.tx, info.s, info.e);
@@ -630,6 +652,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
         cellHtml("میانگین خرج روزانه", money(expense / days), '<div class="fx-delta fx-muted">در ' + toFa(days) + " روز</div>") +
         cellHtml("تعداد تراکنش", toFa(cur.length), "") +
         "</div></section>";
+
+      h += catTxHtml(cur);
 
       if (expense > 0) {
         var catMap = sumByCat(cur), prevMap = prev ? sumByCat(prev) : null;
@@ -943,6 +967,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--saffron);outlin
         break;
       }
       case "reload": loadAll(); break;
+      case "catsel": ui.catSel = ui.catSel === v ? null : v; render(); break;
       case "theme": { var nt = currentTheme() === "dark" ? "light" : "dark"; lsSet(THEME_KEY, nt); applyTheme(nt); render(); break; }
       case "hide": hideAmt = !hideAmt; lsSet(HIDE_KEY, hideAmt ? "1" : "0"); render(); break;
       case "tab": ui.tab = v; ui.confirmId = null; render(); window.scrollTo(0, 0); break;
